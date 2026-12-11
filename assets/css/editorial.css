@@ -384,7 +384,6 @@ a:hover { text-underline-offset:.2em; }
 .footer-bottom { font-size:12px; }
 .section-paragraph { margin-top:20px; }
 .ruled-section { border-top:1px solid var(--line); }
-.uppsala-poster { max-height:420px; width:auto; margin:auto; }
 .team-card img { width:100%; aspect-ratio:1; object-fit:cover; margin-bottom:20px; }
 .team-card h3 { font-size:25px; }
 .team-card details { margin-top:10px; }
@@ -773,3 +772,21 @@ figcaption.img-credit,.talk-image-gallery figcaption.img-credit { font-size:12px
 .talk-section-image figcaption { contain:inline-size; }
 .talk-section-image figcaption a { text-decoration:underline; text-underline-offset:2px; }
 .talk-section-image img { display:block; width:auto; height:auto; max-width:100%; max-height:380px; margin-inline:auto; object-fit:contain; }
+
+.uppsala-deck { min-width:0; width:100%; max-width:600px; margin-inline:auto; }
+.poster-wall.uppsala-posters { width:100%; height:auto; aspect-ratio:1.45; margin:0; }
+.uppsala-posters + .uppsala-posters { margin-top:12px; }
+.uppsala-posters[hidden] + .uppsala-posters { margin-top:0; }
+.uppsala-posters a:nth-child(1) { left:3%; top:5%; }
+.uppsala-posters a:nth-child(2) { left:31%; top:10%; }
+.uppsala-posters a:nth-child(3) { left:59%; top:6%; width:38%; }
+.uppsala-posters a:first-child:nth-last-child(2) { left:11%; width:46%; }
+.uppsala-posters a:nth-child(2):last-child { left:43%; width:46%; }
+.uppsala-deck .uppsala-posters a:is(:hover, :focus-visible) { transform:rotate(0) translateY(-4px); z-index:4; }
+.uppsala-deck-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.uppsala-deck-controls .button { font-size:14px; padding:9px 14px; min-height:44px; }
+.uppsala-deck-controls .button[aria-disabled='true'] { opacity:.55; cursor:default; background:transparent; color:var(--ink); }
+@media(min-width:761px) {
+ .uppsala-deck { grid-column:1; grid-row:1; }
+ .uppsala-copy { grid-column:2; grid-row:1; }
+}
