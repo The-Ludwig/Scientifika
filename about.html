@@ -90,10 +90,38 @@ description: An interdisciplinary community for junior researchers, built around
     <div class="info-box"><h3>What to expect</h3><p class="section-paragraph">Talks cover research and academic life. They are informal, with questions throughout and fika afterwards.</p></div>
   </div>
 </section>
-<section class="section wrap ruled-section" id="uppsala">
+<section class="section wrap ruled-section" id="uppsala" aria-labelledby="uppsala-heading">
   <div class="feature">
-    <figure><img class="uppsala-poster" src="{{ '/assets/editorial/uppsala.jpg' | relative_url }}" width="1429" height="1787" loading="lazy" alt="Original poster for the first ScientiFika Uppsala event, 23 April 2026"></figure>
-    <div><div class="small-label">April 2026</div><h2>ScientiFika<br><span class="serif italic">in Uppsala.</span></h2><p>The first ScientiFika Uppsala event took place on 23 April 2026 with Guilherme Franzmann’s “On the nature of time”.</p><p>Our partners at ÅSCO, Ångström SciComm &amp; Outreach, continued the programme in the autumn.</p><a class="text-link" href="https://www.instagram.com/scientifika.su/p/DdRTGscj0X6/">Uppsala autumn announcement</a></div>
+    <div class="uppsala-copy">
+      <div class="small-label">Past events</div>
+      <h2 id="uppsala-heading">ScientiFika<br><span class="serif italic">in Uppsala.</span></h2>
+      <p>The first ScientiFika Uppsala event took place on 23 April 2026 with Guilherme Franzmann’s “On the nature of time”.</p>
+      <p>Our partners at ÅSCO, Ångström SciComm &amp; Outreach, continued the programme in the autumn.</p>
+    </div>
+    <div class="uppsala-deck">
+      <div id="uppsala-posters" role="group" aria-label="Uppsala event posters">
+        {% assign events = site.data.uppsala_events | sort: 'date' | reverse %}
+        {% assign posters_per_page = 3 %}
+        {% assign last_deck_page = events.size | minus: 1 | divided_by: posters_per_page %}
+        {% for deck_page in (0..last_deck_page) %}
+          {% assign poster_offset = deck_page | times: posters_per_page %}
+          <div class="poster-wall uppsala-posters">
+            {% for event in events limit:posters_per_page offset:poster_offset %}
+              <a href="{{ event.url | escape }}" aria-label="{{ event.title | escape }}{% if event.speaker %} — {{ event.speaker | escape }}{% endif %}, {{ event.date | date: '%-d %B %Y' }} (Instagram)">
+                <img src="{{ event.poster | relative_url }}" width="{{ event.width | default: 1080 }}" height="{{ event.height | default: 1350 }}" loading="lazy" alt="">
+              </a>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      {% if last_deck_page > 0 %}
+        <div class="uppsala-deck-controls" hidden>
+          <button type="button" class="button outline" aria-controls="uppsala-posters">Newer events</button>
+          <button type="button" class="button outline" aria-controls="uppsala-posters">Older events</button>
+          <span class="sr-only" role="status"></span>
+        </div>
+      {% endif %}
+    </div>
   </div>
 </section>
 <section class="section wrap ruled-section">

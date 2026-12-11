@@ -32,6 +32,27 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   window.addEventListener('hashchange', openSection);
   openSection();
+
+  const deckControls = document.querySelector('.uppsala-deck-controls');
+  if (deckControls) {
+    const posterPages = [...document.querySelectorAll('#uppsala-posters .uppsala-posters')];
+    const [newer, older] = deckControls.querySelectorAll('button');
+    const status = deckControls.querySelector('[role="status"]');
+    let activePage = 0;
+    const showPage = index => {
+      if (index < 0 || index >= posterPages.length) return;
+      activePage = index;
+      posterPages.forEach((page, position) => { page.hidden = position !== index; });
+      newer.setAttribute('aria-disabled', String(index === 0));
+      older.setAttribute('aria-disabled', String(index === posterPages.length - 1));
+      status.textContent = `Poster set ${index + 1} of ${posterPages.length}`;
+    };
+    newer.addEventListener('click', () => showPage(activePage - 1));
+    older.addEventListener('click', () => showPage(activePage + 1));
+    showPage(activePage);
+    deckControls.hidden = false;
+  }
+
   if (typeof window.renderMathInElement === 'function') {
     window.renderMathInElement(document.querySelector('main'), {
       delimiters: [
